@@ -2,8 +2,10 @@
 """Generate a self-hosted GitHub profile language chart from public repo data."""
 from __future__ import annotations
 
+import hashlib
 import json
 import os
+import re
 import sys
 from html import escape
 from pathlib import Path
@@ -150,19 +152,45 @@ def render_svg(totals: dict[str, int], repository_count: int) -> str:
     return "\n".join(parts) + "\n"
 
 
+def versioned_svg_filename(svg: str) -> str:
+    digest = hashlib.sha256(svg.encode("utf-8")).hexdigest()[:12]
+    return f"languages-{digest}.svg"
+
+
+def update_readme_reference(readme_path: Path, image_filename: str) -> bool:
+    current = readme_path.read_text(encoding="utf-8")
+    pattern = r'(?<=src=")\\./assets/languages(?:-[0-9a-f]{12})?\\.svg(?=")'
+    updated, count = re.subn(pattern, f"./assets/{image_filename}", current)
+    if count != 1:
+        raise RuntimeError(f"Expected one language chart image reference in {readme_path}, found {count}.")
+    if updated != current:
+        readme_path.write_text(updated, encoding="utf-8")
+        return True
+    return False
+
+
 def main() -> int:
     owner = os.environ.get("GITHUB_REPOSITORY_OWNER", "clemsims")
     token = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
-    output = Path(os.environ.get("LANGUAGE_CHART_OUTPUT", "assets/languages.svg"))
+    output_dir = Path(os.environ.get("LANGUAGE_CHART_DIRECTORY", "assets"))
+    readme_path = Path("README.md")
     try:
         totals, repo_count = fetch_language_totals(owner, token)
         svg = render_svg(totals, repo_count)
-        output.parent.mkdir(parents=True, exist_ok=True)
+        output_dir.mkdir(parents=True, exist_ok=True)
+        output = output_dir / versioned_svg_filename(svg)
         if not output.exists() or output.read_text(encoding="utf-8") != svg:
             output.write_text(svg, encoding="utf-8")
-            print(f"Updated {output} from {repo_count} public non-fork repositories.")
+            print(f"Published {output} from {repo_count} public non-fork repositories.")
         else:
-            print(f"No language changes found across {repo_count} public non-fork repositories.")
+            print(f"Language data is unchanged across {repo_count} public non-fork repositories.")
+        update_readme_reference(readme_path, output.name)
+        for old in output_dir.glob("languages-????????????.svg"):
+            if old != output and re.fullmatch(r"languages-[0-9a-f]{12}\\.svg", old.name):
+                old.unlink()
+        legacy = output_dir / "languages.svg"
+        if legacy.exists():
+            legacy.unlink()
         return 0
     except Exception as exc:
         print(f"Language chart update failed: {exc}", file=sys.stderr)
