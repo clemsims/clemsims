@@ -10,11 +10,13 @@ I build software and quantitative-research projects. Here are a few public repos
 - [DL-finance](https://github.com/clemsims/DL-finance) — experiments with deep neural networks and manifold representations for noisy financial data. **Python**
 - [moodlescrap](https://github.com/clemsims/moodlescrap) — a Moodle course-material download helper. **Python**
 
-## Languages used
+## Languages across my public repositories
 
-**Swift · Python · C++**
+<p>
+  <img src="./assets/languages.svg" alt="Dynamic language distribution chart across my public, non-fork GitHub repositories" width="760">
+</p>
 
-These are the languages visible across my public repositories. The mix varies by project.
+Updated daily by GitHub Actions. The chart combines GitHub Linguist byte counts from my public, non-fork repositories, excluding this profile repository. It reflects code volume rather than skill or time spent. Use the workflow's manual run option to refresh it sooner.
 
 ## Find me
 
