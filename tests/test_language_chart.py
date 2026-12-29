@@ -25,7 +25,7 @@ class LanguageChartTests(unittest.TestCase):
         self.assertEqual(rows, [("Swift", 80)])
 
     def test_rendered_svg_is_well_formed_and_contains_percentages(self):
-        svg = render_svg({"Swift": 75, "Python": 25}, 4, "2026-12-29 08:00 UTC")
+        svg = render_svg({"Swift": 75, "Python": 25}, 4)
         root = ET.fromstring(svg)
         self.assertEqual(root.tag, "{http://www.w3.org/2000/svg}svg")
         text = "".join(root.itertext())
@@ -34,7 +34,7 @@ class LanguageChartTests(unittest.TestCase):
         self.assertIn("4 public repositories", text)
 
     def test_empty_language_data_still_renders_valid_svg(self):
-        root = ET.fromstring(render_svg({}, 0, "2026-12-29 08:00 UTC"))
+        root = ET.fromstring(render_svg({}, 0))
         text = "".join(root.itertext())
         self.assertIn("No language data found yet", text)
 
