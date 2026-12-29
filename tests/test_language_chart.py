@@ -18,7 +18,7 @@ class LanguageChartTests(unittest.TestCase):
         totals = {f"Lang{i}": 10 - i for i in range(9)}
         rows = aggregate_languages(totals)
         self.assertEqual(len(rows), 8)
-        self.assertEqual(rows[-1], ("Other", 2))
+        self.assertEqual(rows[-1], ("Other", 5))
 
     def test_rendered_svg_is_well_formed_and_contains_percentages(self):
         svg = render_svg({"Swift": 75, "Python": 25}, 4, "2026-12-29 08:00 UTC")
