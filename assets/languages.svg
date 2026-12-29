@@ -9,7 +9,6 @@
         </style>
 <rect class="bg" x="1" y="1" width="758" height="284" rx="18"/>
 <text class="primary" x="30" y="39" font-size="19" font-weight="700" letter-spacing=".2">LANGUAGES ACROSS MY REPOSITORIES</text>
-<text class="muted" x="30" y="63" font-size="12">8 public repositories · GitHub Linguist bytes · refreshed daily</text>
 <circle cx="37" cy="97" r="5" fill="#F05138"/>
 <text class="primary" x="51" y="101" font-size="13" font-weight="600">Swift</text>
 <rect class="bartrack" x="176" y="88" width="190" height="8" rx="4"/>
