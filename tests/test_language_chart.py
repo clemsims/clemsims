@@ -20,6 +20,10 @@ class LanguageChartTests(unittest.TestCase):
         self.assertEqual(len(rows), 8)
         self.assertEqual(rows[-1], ("Other", 5))
 
+    def test_prior_hidden_languages_are_excluded(self):
+        rows = aggregate_languages({"Swift": 80, "TypeScript": 10, "Procfile": 10})
+        self.assertEqual(rows, [("Swift", 80)])
+
     def test_rendered_svg_is_well_formed_and_contains_percentages(self):
         svg = render_svg({"Swift": 75, "Python": 25}, 4, "2026-12-29 08:00 UTC")
         root = ET.fromstring(svg)
