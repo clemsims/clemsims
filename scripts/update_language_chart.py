@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import json
 import os
-import re
 import sys
 from datetime import datetime, timezone
 from html import escape
@@ -15,6 +14,7 @@ from urllib.request import Request, urlopen
 
 API = "https://api.github.com"
 MAX_LANGUAGES = 7
+HIDDEN_LANGUAGES = {"TypeScript", "Jupyter Notebook", "Procfile"}
 COLORS = {
     "Swift": "#F05138",
     "Python": "#3572A5",
@@ -78,7 +78,7 @@ def fetch_language_totals(owner: str, token: str | None = None) -> tuple[dict[st
 
 
 def aggregate_languages(totals: dict[str, int], limit: int = MAX_LANGUAGES) -> list[tuple[str, int]]:
-    clean = [(name, int(size)) for name, size in totals.items() if int(size) > 0]
+    clean = [(name, int(size)) for name, size in totals.items() if int(size) > 0 and name not in HIDDEN_LANGUAGES]
     clean.sort(key=lambda pair: (-pair[1], pair[0].casefold()))
     if len(clean) > limit:
         clean = clean[:limit] + [("Other", sum(size for _, size in clean[limit:]))]
