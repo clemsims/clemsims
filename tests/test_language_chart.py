@@ -31,7 +31,7 @@ class LanguageChartTests(unittest.TestCase):
         text = "".join(root.itertext())
         self.assertIn("Swift", text)
         self.assertIn("75.0%", text)
-        self.assertIn("4 public repositories", text)
+        self.assertNotIn("public repositories · GitHub Linguist", text)
 
     def test_empty_language_data_still_renders_valid_svg(self):
         root = ET.fromstring(render_svg({}, 0))
