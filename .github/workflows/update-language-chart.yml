@@ -9,10 +9,15 @@ on:
       - main
     paths:
       - "scripts/update_language_chart.py"
+      - "tests/test_language_chart.py"
       - ".github/workflows/update-language-chart.yml"
 
 permissions:
   contents: write
+
+concurrency:
+  group: profile-language-chart
+  cancel-in-progress: false
 
 jobs:
   update:
@@ -20,6 +25,9 @@ jobs:
     steps:
       - name: Check out profile repository
         uses: actions/checkout@v7
+
+      - name: Test the chart generator
+        run: python3 -m unittest discover -s tests -v
 
       - name: Generate the language chart from public repositories
         env:
@@ -37,4 +45,5 @@ jobs:
             exit 0
           fi
           git commit -m "Update profile language chart"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
           git push
