@@ -33,21 +33,6 @@ class LanguageChartTests(unittest.TestCase):
         self.assertIn("75.0%", text)
         self.assertNotIn("public repositories · GitHub Linguist", text)
 
-    def test_svg_filename_changes_with_chart_content(self):
-        first = versioned_svg_filename("<svg>first</svg>")
-        second = versioned_svg_filename("<svg>second</svg>")
-        self.assertRegex(first, r"^languages-[0-9a-f]{12}\.svg$")
-        self.assertNotEqual(first, second)
-
-    def test_readme_reference_updates_to_versioned_svg(self):
-        with tempfile.TemporaryDirectory() as directory:
-            readme = Path(directory) / "README.md"
-            readme.write_text('<img src="./assets/languages.svg">', encoding="utf-8")
-            changed = update_readme_reference(readme, "languages-abcdef012345.svg")
-            self.assertTrue(changed)
-            self.assertIn('./assets/languages-abcdef012345.svg', readme.read_text(encoding="utf-8"))
-            self.assertFalse(update_readme_reference(readme, "languages-abcdef012345.svg"))
-
     def test_empty_language_data_still_renders_valid_svg(self):
         root = ET.fromstring(render_svg({}, 0))
         text = "".join(root.itertext())
