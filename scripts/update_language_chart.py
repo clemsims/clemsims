@@ -159,7 +159,7 @@ def versioned_svg_filename(svg: str) -> str:
 
 def update_readme_reference(readme_path: Path, image_filename: str) -> bool:
     current = readme_path.read_text(encoding="utf-8")
-    pattern = r'(?<=src=")\\./assets/languages(?:-[0-9a-f]{12})?\\.svg(?=")'
+    pattern = r'(?<=src=")\./assets/languages(?:-[0-9a-f]{12})?\.svg(?=")'
     updated, count = re.subn(pattern, f"./assets/{image_filename}", current)
     if count != 1:
         raise RuntimeError(f"Expected one language chart image reference in {readme_path}, found {count}.")
@@ -186,7 +186,7 @@ def main() -> int:
             print(f"Language data is unchanged across {repo_count} public non-fork repositories.")
         update_readme_reference(readme_path, output.name)
         for old in output_dir.glob("languages-????????????.svg"):
-            if old != output and re.fullmatch(r"languages-[0-9a-f]{12}\\.svg", old.name):
+            if old != output and re.fullmatch(r"languages-[0-9a-f]{12}\.svg", old.name):
                 old.unlink()
         legacy = output_dir / "languages.svg"
         if legacy.exists():
