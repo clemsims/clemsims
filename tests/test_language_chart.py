@@ -37,7 +37,7 @@ class LanguageChartTests(unittest.TestCase):
     def test_svg_filename_changes_with_chart_content(self):
         first = versioned_svg_filename("<svg>first</svg>")
         second = versioned_svg_filename("<svg>second</svg>")
-        self.assertRegex(first, r"^languages-[0-9a-f]{12}\\.svg$")
+        self.assertRegex(first, r"^languages-[0-9a-f]{12}\.svg$")
         self.assertNotEqual(first, second)
 
     def test_readme_reference_updates_to_versioned_svg(self):
