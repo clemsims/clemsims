@@ -1,11 +1,10 @@
 import sys
-import tempfile
 import unittest
 from pathlib import Path
 import xml.etree.ElementTree as ET
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from update_language_chart import aggregate_languages, render_svg, update_readme_reference, versioned_svg_filename
+from update_language_chart import aggregate_languages, render_svg
 
 
 class LanguageChartTests(unittest.TestCase):
