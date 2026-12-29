@@ -16,7 +16,7 @@ I build software and quantitative-research projects. Here are a few public repos
   <img src="./assets/languages.svg" alt="Dynamic language distribution chart across my public, non-fork GitHub repositories" width="760">
 </p>
 
-Updated daily by GitHub Actions. The chart combines GitHub Linguist byte counts from my public, non-fork repositories, excluding this profile repository. It reflects code volume rather than skill or time spent. Use the workflow's manual run option to refresh it sooner.
+Updated daily by GitHub Actions. The chart combines GitHub Linguist byte counts from my public, non-fork repositories, excluding this profile repository. It reflects code volume rather than skill or time spent. As in my previous chart, TypeScript, Jupyter Notebook and Procfile are hidden. Use the workflow's manual run option to refresh it sooner.
 
 ## Find me
 
