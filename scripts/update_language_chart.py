@@ -108,7 +108,6 @@ def render_svg(totals: dict[str, int], repository_count: int) -> str:
         </style>""",
         '<rect class="bg" x="1" y="1" width="758" height="' + str(height - 2) + '" rx="18"/>',
         '<text class="primary" x="30" y="39" font-size="19" font-weight="700" letter-spacing=".2">LANGUAGES ACROSS MY REPOSITORIES</text>',
-        f'<text class="muted" x="30" y="63" font-size="12">{repository_count} public repositories · GitHub Linguist bytes · refreshed daily</text>',
     ]
 
     start_y = 101
