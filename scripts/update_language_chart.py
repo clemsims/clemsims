@@ -2,10 +2,8 @@
 """Generate a self-hosted GitHub profile language chart from public repo data."""
 from __future__ import annotations
 
-import hashlib
 import json
 import os
-import re
 import sys
 from html import escape
 from pathlib import Path
@@ -172,25 +170,16 @@ def update_readme_reference(readme_path: Path, image_filename: str) -> bool:
 def main() -> int:
     owner = os.environ.get("GITHUB_REPOSITORY_OWNER", "clemsims")
     token = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
-    output_dir = Path(os.environ.get("LANGUAGE_CHART_DIRECTORY", "assets"))
-    readme_path = Path("README.md")
+    output = Path(os.environ.get("LANGUAGE_CHART_OUTPUT", "assets/languages.svg"))
     try:
         totals, repo_count = fetch_language_totals(owner, token)
         svg = render_svg(totals, repo_count)
-        output_dir.mkdir(parents=True, exist_ok=True)
-        output = output_dir / versioned_svg_filename(svg)
+        output.parent.mkdir(parents=True, exist_ok=True)
         if not output.exists() or output.read_text(encoding="utf-8") != svg:
             output.write_text(svg, encoding="utf-8")
-            print(f"Published {output} from {repo_count} public non-fork repositories.")
+            print(f"Updated {output} from {repo_count} public non-fork repositories.")
         else:
-            print(f"Language data is unchanged across {repo_count} public non-fork repositories.")
-        update_readme_reference(readme_path, output.name)
-        for old in output_dir.glob("languages-????????????.svg"):
-            if old != output and re.fullmatch(r"languages-[0-9a-f]{12}\.svg", old.name):
-                old.unlink()
-        legacy = output_dir / "languages.svg"
-        if legacy.exists():
-            legacy.unlink()
+            print(f"No language changes found across {repo_count} public non-fork repositories.")
         return 0
     except Exception as exc:
         print(f"Language chart update failed: {exc}", file=sys.stderr)
